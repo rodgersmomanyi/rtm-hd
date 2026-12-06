@@ -1,15 +1,18 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
 
+const noopSubscribe = () => () => {};
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  // The theme is unknown on the server: false there and during hydration,
+  // true on every client render after it.
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
-  useEffect(() => setMounted(true), []);
   if (!mounted) return <div className="w-9 h-9" />;
 
   const isDark = theme === "dark";

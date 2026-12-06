@@ -81,7 +81,7 @@ export function YoutubeSection({ videos }: { videos: VideoCardType[] }) {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-arrow
-              className="inline-flex items-center gap-3 bg-brand-orange text-white font-display font-bold px-8 py-4 rounded-full hover:bg-brand-orange/90 transition-colors duration-200"
+              className="inline-flex items-center gap-3 bg-brand-orange text-on-brand font-display font-bold px-8 py-4 rounded-full hover:bg-brand-orange/90 transition-colors duration-200"
               style={{ fontSize: "clamp(0.9rem, 2vw, 1.1rem)", letterSpacing: "-0.01em" }}
             >
               SUBSCRIBE TO RTM-HD →

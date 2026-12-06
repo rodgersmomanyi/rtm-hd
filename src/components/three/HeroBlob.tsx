@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useSyncExternalStore } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -116,7 +116,20 @@ function BlobMesh({ mouseX, mouseY }: { mouseX: React.MutableRefObject<number>; 
   );
 }
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const mql = window.matchMedia(REDUCED_MOTION);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+
 export function HeroBlob() {
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false
+  );
   const mouseX = useRef(0);
   const mouseY = useRef(0);
 
@@ -132,6 +145,7 @@ export function HeroBlob() {
       onMouseMove={handleMouseMove}
     >
       <Canvas
+        frameloop={reducedMotion ? "demand" : "always"}
         camera={{ position: [0, 0, 3.5], fov: 50 }}
         gl={{ antialias: true, alpha: true }}
         style={{ background: "transparent" }}

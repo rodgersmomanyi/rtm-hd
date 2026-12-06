@@ -246,7 +246,7 @@ export function Podcasts() {
               onClick={() => setActiveSeason(season)}
               className={`px-4 py-2 rounded-full font-display font-bold transition-all duration-200 ${
                 activeSeason === season
-                  ? "bg-brand-orange text-white shadow-[0_4px_20px_rgba(255,106,26,0.35)]"
+                  ? "bg-brand-orange text-on-brand shadow-[0_4px_20px_rgba(255,106,26,0.35)]"
                   : "border border-[var(--border)] text-[var(--fg)] opacity-60 hover:opacity-100 hover:border-brand-orange hover:text-brand-orange bg-[var(--bg)]"
               }`}
               style={{ fontSize: "0.8rem", letterSpacing: "0.02em" }}
@@ -282,7 +282,7 @@ export function Podcasts() {
               href="https://podcasts.google.com/feed/aHR0cHM6Ly9mZWVkcy5zaW1wbGVjYXN0LmNvbS91cTAxNUxMQw=="
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-brand-orange text-white font-display font-bold px-6 py-3 rounded-full hover:bg-brand-orange/90 transition-colors"
+              className="inline-flex items-center gap-2 bg-brand-orange text-on-brand font-display font-bold px-6 py-3 rounded-full hover:bg-brand-orange/90 transition-colors"
               style={{ fontSize: "0.88rem" }}
             >
               Listen on Google Podcasts ↗

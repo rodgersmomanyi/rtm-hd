@@ -54,9 +54,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Rodgers T. Momanyi", url: "https://rtmhd.tech" }],
   creator: "Rodgers T. Momanyi",
   metadataBase: new URL("https://rtmhd.tech"),
-  alternates: {
-    canonical: "https://rtmhd.tech",
-  },
   openGraph: {
     title: "Rodgers T. Momanyi — RTM-HD | Network Engineer · Google Data Center Technician III",
     description:
@@ -95,6 +92,12 @@ export const metadata: Metadata = {
   },
   category: "technology",
 };
+
+/* Must run before first paint and stay the first thing in <body>: it is the
+   only thing that shows #intro-overlay (globals.css), so the intro never
+   appears off the home page, without JS, on a repeat visit in the session or
+   under reduced motion. Storage throws when site data is blocked. */
+const introScript = `try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("intro-played")){document.documentElement.dataset.intro=""}}catch(e){}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -158,26 +161,6 @@ const jsonLd = {
       "author": { "@id": "https://rtmhd.tech/#person" },
       "inLanguage": "en-US",
     },
-    {
-      "@type": "ProfilePage",
-      "@id": "https://rtmhd.tech/#webpage",
-      "url": "https://rtmhd.tech",
-      "name": "Rodgers T. Momanyi — RTM-HD | Network Engineer · Google Data Center Technician III",
-      "isPartOf": { "@id": "https://rtmhd.tech/#website" },
-      "about": { "@id": "https://rtmhd.tech/#person" },
-      "dateModified": new Date().toISOString(),
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://rtmhd.tech",
-          },
-        ],
-      },
-    },
   ],
 };
 
@@ -191,6 +174,16 @@ export default function RootLayout({
       className={`${poppins.variable} ${jetbrains.variable}`}
     >
       <body>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <noscript>
+          <style>{".hero-word,.hero-reveal{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+        <a
+          href="#main-content"
+          className="fixed left-3 top-3 z-[10001] -translate-y-24 focus:translate-y-0 rounded-full bg-brand-orange px-5 py-2.5 font-display font-bold text-on-brand transition-transform"
+        >
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

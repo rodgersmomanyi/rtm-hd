@@ -7,6 +7,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
+import { routeMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -31,16 +32,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return {
+  return routeMetadata({
+    path: `/blog/${slug}`,
     title: post.data.title,
     description: post.data.excerpt,
-    openGraph: {
-      title: post.data.title,
-      description: post.data.excerpt,
-      type: "article",
-      publishedTime: post.data.date,
-    },
-  };
+    type: "article",
+    publishedTime: post.data.date,
+  });
 }
 
 export default async function BlogPost({ params }: Props) {
@@ -51,7 +49,7 @@ export default async function BlogPost({ params }: Props) {
   return (
     <>
       <ReadingProgress />
-      <main className="min-h-screen bg-[var(--bg)] pt-28">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-[var(--bg)] pt-28">
         <article className="mx-auto max-w-[700px] px-6 md:px-10 pb-24">
           <Link
             href="/blog"
@@ -91,7 +89,7 @@ export default async function BlogPost({ params }: Props) {
                 {post.data.tags.map((tag: string) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 rounded-full bg-brand-orange/10 text-brand-orange"
+                    className="px-3 py-1 rounded-full border border-brand-orange/40 text-brand-orange"
                     style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em" }}
                   >
                     {tag}

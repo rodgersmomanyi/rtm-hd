@@ -1,11 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useSpring, useMotionValue } from "framer-motion";
 
 type CursorVariant = "default" | "hover" | "play" | "arrow";
 
+// Touch screens fire compatibility mouse events on tap, which would strand
+// the cursor at the tap point, so it only runs on a fine, hovering pointer.
+const CURSOR_QUERY =
+  "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
+function subscribeCursorQuery(onChange: () => void) {
+  const mql = window.matchMedia(CURSOR_QUERY);
+  mql.addEventListener("change", onChange);
+  return () => mql.removeEventListener("change", onChange);
+}
+
 export function Cursor() {
+  const enabled = useSyncExternalStore(
+    subscribeCursorQuery,
+    () => window.matchMedia(CURSOR_QUERY).matches,
+    () => false
+  );
   const [variant, setVariant] = useState<CursorVariant>("default");
   const [isVisible, setIsVisible] = useState(false);
   const rawX = useMotionValue(0);
@@ -20,16 +36,19 @@ export function Cursor() {
   const ringY = useSpring(rawY, ringConfig);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (!enabled) return;
+
+    // globals.css hides the system pointer only while this class is present.
+    const root = document.documentElement;
+    root.classList.add("has-cursor");
 
     const onMove = (e: MouseEvent) => {
       rawX.set(e.clientX);
       rawY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
     };
+    const onWindowEnter = () => setIsVisible(true);
+    const onWindowLeave = () => setIsVisible(false);
 
     const onEnterInteractive = (e: Event) => {
       const el = e.currentTarget as HTMLElement;
@@ -41,8 +60,8 @@ export function Cursor() {
     const onLeaveInteractive = () => setVariant("default");
 
     window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseenter", () => setIsVisible(true));
-    window.addEventListener("mouseleave", () => setIsVisible(false));
+    window.addEventListener("mouseenter", onWindowEnter);
+    window.addEventListener("mouseleave", onWindowLeave);
 
     const addListeners = () => {
       document
@@ -61,10 +80,15 @@ export function Cursor() {
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      root.classList.remove("has-cursor");
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseenter", onWindowEnter);
+      window.removeEventListener("mouseleave", onWindowLeave);
       observer.disconnect();
     };
-  }, [rawX, rawY, isVisible]);
+  }, [enabled, rawX, rawY]);
+
+  if (!enabled) return null;
 
   const dotSize = variant === "hover" ? 6 : 10;
   const ringSize =

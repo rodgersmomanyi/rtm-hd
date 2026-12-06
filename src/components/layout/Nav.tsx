@@ -1,18 +1,23 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
+const MotionLink = motion.create(Link);
+
+// Section targets live on the home page only, so they are root-relative.
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "YouTube", href: "#youtube" },
-  { label: "Podcasts", href: "#podcasts" },
+  { label: "About", href: "/#about" },
+  { label: "Work", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "YouTube", href: "/#youtube" },
+  { label: "Podcasts", href: "/#podcasts" },
+  { label: "Sandglass", href: "/sandglass" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Nav() {
@@ -36,25 +41,25 @@ export function Nav() {
       <div className="mx-auto max-w-[1400px] px-6 flex items-center justify-between">
         {/* Logo */}
         <MagneticButton>
-          <a
+          <Link
             href="/"
             className="font-display font-black text-brand-orange tracking-tight"
             style={{ fontSize: "clamp(1.1rem, 2.5vw, 1.4rem)", letterSpacing: "-0.04em" }}
           >
             RTM-HD
-          </a>
+          </Link>
         </MagneticButton>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+        {/* Desktop nav — eight links need the lg width; below it the menu takes over */}
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
           {links.map((link) => (
             <MagneticButton key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 className="eyebrow text-[var(--fg)] hover:text-brand-orange transition-colors duration-200"
               >
                 {link.label}
-              </a>
+              </Link>
             </MagneticButton>
           ))}
         </nav>
@@ -64,7 +69,7 @@ export function Nav() {
 
           {/* Mobile menu toggle */}
           <button
-            className="md:hidden flex flex-col gap-1.5 p-2"
+            className="lg:hidden flex flex-col gap-1.5 p-2"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
@@ -96,11 +101,11 @@ export function Nav() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden overflow-hidden bg-[var(--bg)] border-t border-[var(--border)]"
+            className="lg:hidden overflow-hidden bg-[var(--bg)] border-t border-[var(--border)]"
           >
             <nav className="px-6 py-6 flex flex-col gap-5" aria-label="Mobile navigation">
               {links.map((link, i) => (
-                <motion.a
+                <MotionLink
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
@@ -110,7 +115,7 @@ export function Nav() {
                   transition={{ delay: i * 0.06 }}
                 >
                   {link.label}
-                </motion.a>
+                </MotionLink>
               ))}
             </nav>
           </motion.div>

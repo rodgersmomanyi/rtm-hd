@@ -4,12 +4,14 @@ import path from "path";
 import matter from "gray-matter";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
+import { routeMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = routeMetadata({
+  path: "/blog",
   title: "Blog",
   description:
     "Network engineering insights, career stories, and technical deep-dives from Rodgers T. Momanyi — RTM-HD.",
-};
+});
 
 interface PostMeta {
   slug: string;
@@ -47,7 +49,7 @@ export default function BlogIndex() {
 
   return (
     <>
-      <main className="min-h-screen bg-[var(--bg)] pt-28 pb-0">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-[var(--bg)] pt-28 pb-0">
         <div className="mx-auto max-w-[900px] px-6 md:px-10">
           <div className="mb-12">
             <span className="eyebrow text-brand-orange block mb-4">Blog</span>
@@ -100,7 +102,7 @@ export default function BlogIndex() {
                     {post.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 rounded-full bg-brand-orange/10 text-brand-orange"
+                        className="px-3 py-1 rounded-full border border-brand-orange/40 text-brand-orange"
                         style={{ fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.06em" }}
                       >
                         {tag}

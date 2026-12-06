@@ -41,6 +41,18 @@ function TickDigit({ value, large }: { value: string; large?: boolean }) {
   );
 }
 
+function Colon({ dim }: { dim?: boolean }) {
+  return (
+    <span
+      className={`font-black text-brand-orange self-end mb-0.5 select-none ${dim ? "opacity-40" : ""}`}
+      style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)" }}
+      aria-hidden="true"
+    >
+      :
+    </span>
+  );
+}
+
 export function CountdownClock() {
   const [timeLeft, setTimeLeft] = useState<{
     mode: "until" | "since";
@@ -99,16 +111,6 @@ export function CountdownClock() {
   if (!timeLeft) {
     return <div className="h-16" />;
   }
-
-  const Colon = ({ dim }: { dim?: boolean }) => (
-    <span
-      className={`font-black text-brand-orange self-end mb-0.5 select-none ${dim ? "opacity-40" : ""}`}
-      style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)" }}
-      aria-hidden="true"
-    >
-      :
-    </span>
-  );
 
   return (
     <div>

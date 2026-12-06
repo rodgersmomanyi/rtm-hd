@@ -12,6 +12,9 @@
   --color-brand-blue-deep: #061a4a;
   --color-brand-orange: #ff6a1a;
   --color-brand-orange-soft: #ffb37a;
+  /* Text on a brand-orange fill: white clears AA on the light cut (5.2:1)
+     but only reaches 2.9:1 on #ff6a1a, so dark mode switches it to ink. */
+  --color-on-brand: #ffffff;
   --color-off-white: #f6f5f1;
   --color-ink: #0b0b0f;
 
@@ -35,6 +38,10 @@
      Tailwind v4 compiles *-brand-orange to var(--color-brand-orange). */
   --color-brand-orange: #c2410c;
 
+  /* Body-copy link colour. Prose paragraphs sit at 0.85 opacity, so the
+     value has to clear 4.5:1 after that fade, not just on its own. */
+  --link: #0944e6;
+
   /* Glassmorphism tokens — light
      Border uses a dark-tinted stroke so panels are visible on the off-white bg */
   --glass-bg:        rgba(255, 255, 255, 0.78);
@@ -51,6 +58,8 @@ html.dark {
   --fg: #f6f5f1;
   --border: rgba(246, 245, 241, 0.12);
   --color-brand-orange: #ff6a1a;
+  --color-on-brand: #0b0b0f;
+  --link: #7aa2ff;
 
   /* Glassmorphism tokens — dark */
   --glass-bg:        rgba(255, 255, 255, 0.07);
@@ -64,7 +73,7 @@ html.dark {
 /* ── Base resets ─────────────────────────────────────────────
    NOTE: no universal `* { margin:0; padding:0 }` here. Tailwind's preflight
    (layer base) already applies exactly that reset; an UNLAYERED copy of it
-   outranks every @layer rule and silently disables all m-*/p-* utilities
+   outranks every @layer rule and silently disables all m-* and p-* utilities
    site-wide (that bug shipped — headings mashed together, containers flush
    to the viewport edge). Keep base resets inside @layer base if ever needed. */
 
@@ -81,19 +90,32 @@ body {
   font-family: var(--font-sans);
   min-height: 100dvh;
   overflow-x: hidden;
-  cursor: none;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-* {
+/* Only hide the system pointer once the custom cursor has mounted on a
+   fine, hovering pointer (Cursor.tsx adds the class). Without JS, before
+   hydration and on touch screens the normal pointer stays. */
+html.has-cursor,
+html.has-cursor * {
   cursor: none !important;
 }
 
 /* ── Focus rings ──────────────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #ff6a1a;
+  outline: 2px solid var(--color-brand-orange);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Skip-link target: focusable only so focus moves with the skip, not a control. */
+#main-content:focus {
+  outline: none;
+}
+
+/* Neither orange clears 3:1 on the brand blue band. */
+.section-blue :focus-visible {
+  outline-color: #f6f5f1;
 }
 
 /* ── Selection ────────────────────────────────────────────── */
@@ -197,6 +219,8 @@ body {
   transform-origin: left;
   will-change: transform;
   width: 100%;
+  /* Empty until ScrollProgress drives it (it never does under reduced motion). */
+  transform: scaleX(0);
 }
 
 /* ── Lenis smooth scroll ──────────────────────────────────── */
@@ -218,14 +242,25 @@ html.lenis body {
 }
 
 /* ── Section color blocks ────────────────────────────────── */
+/* These blocks are dark in both themes, so the theme tokens their children
+   use are pinned to the dark values here (orange and on-brand together, so
+   orange buttons inside keep their 6.9:1 ink label). */
 .section-blue {
   background-color: #0a4dff;
   color: #f6f5f1;
+  --fg: #f6f5f1;
+  --border: rgba(246, 245, 241, 0.12);
+  --color-brand-orange: #ff6a1a;
+  --color-on-brand: #0b0b0f;
 }
 
 .section-dark {
   background-color: #061a4a;
   color: #f6f5f1;
+  --fg: #f6f5f1;
+  --border: rgba(246, 245, 241, 0.12);
+  --color-brand-orange: #ff6a1a;
+  --color-on-brand: #0b0b0f;
 }
 
 .section-orange {
@@ -256,16 +291,22 @@ html.lenis body {
 }
 
 /* ── Intro overlay ─────────────────────────────────────────── */
+/* Hidden unless the inline script in layout.tsx sets data-intro on <html>
+   before first paint (home page, first visit this session, motion allowed). */
 #intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 10000;
   background: #0a4dff;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   pointer-events: all;
+}
+
+html[data-intro] #intro-overlay {
+  display: flex;
 }
 
 /* ── Blog prose ───────────────────────────────────────────── */
@@ -299,13 +340,13 @@ html.lenis body {
 }
 
 .prose-content a {
-  color: #0a4dff;
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .prose-content a:hover {
-  color: #ff6a1a;
+  color: var(--color-brand-orange);
 }
 
 .prose-content ul,
@@ -343,6 +384,7 @@ html.dark .prose-content code {
 
 .prose-content pre {
   background: #0b0b0f;
+  color: #f6f5f1;
   border-radius: 12px;
   padding: 1.4em 1.6em;
   overflow-x: auto;
@@ -375,7 +417,7 @@ html.dark .prose-content code {
 
 .prose-content th {
   font-weight: 700;
-  color: #ff6a1a;
+  color: var(--color-brand-orange);
   letter-spacing: 0.06em;
   font-size: 0.78em;
   text-transform: uppercase;
@@ -405,10 +447,11 @@ html.dark .prose-content code {
   .marquee-track-reverse {
     animation: none;
   }
-  body {
-    cursor: auto;
-  }
-  * {
-    cursor: auto !important;
+  /* Hero.tsx ships these at opacity 0 for its GSAP entrance, which is
+     skipped under reduced motion. */
+  .hero-word,
+  .hero-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

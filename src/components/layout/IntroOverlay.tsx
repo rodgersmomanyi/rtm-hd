@@ -1,36 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 
+/* Visible only while <html> carries data-intro, which the inline script in
+   layout.tsx sets before first paint. */
 export function IntroOverlay() {
-  const [show, setShow] = useState(true);
+  const pathname = usePathname();
   const overlayRef = useRef<HTMLDivElement>(null);
   const lettersRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    // Use sessionStorage flag — React state only, no localStorage
-    const hasPlayed =
-      typeof sessionStorage !== "undefined" &&
-      sessionStorage.getItem("intro-played");
-
-    if (hasPlayed || prefersReducedMotion) {
-      setShow(false);
-      return;
-    }
+    const root = document.documentElement;
+    if (!("intro" in root.dataset)) return;
 
     const overlay = overlayRef.current;
     const letters = lettersRef.current;
-    if (!overlay || !letters) return;
+    if (!overlay || !letters) {
+      delete root.dataset.intro;
+      return;
+    }
 
     const tl = gsap.timeline({
       onComplete: () => {
-        setShow(false);
-        sessionStorage.setItem("intro-played", "1");
+        delete root.dataset.intro;
+        try {
+          sessionStorage.setItem("intro-played", "1");
+        } catch {
+          // Site data blocked: the intro simply plays again next load.
+        }
       },
     });
 
@@ -66,9 +65,13 @@ export function IntroOverlay() {
         },
         "-=0.1"
       );
+
+    return () => {
+      tl.kill();
+    };
   }, []);
 
-  if (!show) return null;
+  if (pathname !== "/") return null;
 
   return (
     <div

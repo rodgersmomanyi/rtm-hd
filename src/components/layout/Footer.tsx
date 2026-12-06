@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Marquee } from "@/components/ui/Marquee";
 
@@ -25,7 +26,7 @@ function LocalClock({ timezone, label }: { timezone: string; label: string }) {
 
   return (
     <div className="text-center">
-      <div className="eyebrow text-off-white/40 mb-1">{label}</div>
+      <div className="eyebrow text-off-white/60 mb-1">{label}</div>
       <div
         className="font-mono font-bold text-off-white tabular-nums"
         style={{ fontSize: "clamp(1rem, 2.5vw, 1.3rem)" }}
@@ -141,7 +142,7 @@ export function Footer() {
 
           {/* Clocks */}
           <div className="flex flex-col justify-end gap-2">
-            <p className="eyebrow text-off-white/30 mb-3">LOCAL TIME</p>
+            <p className="eyebrow text-off-white/50 mb-3">LOCAL TIME</p>
             <div className="glass-dark rounded-2xl p-5">
               <div className="grid grid-cols-2 gap-x-8 gap-y-5">
                 <LocalClock timezone="Africa/Nairobi" label="NAIROBI" />
@@ -165,7 +166,7 @@ export function Footer() {
                 aria-label={s.label}
                 className={`flex items-center justify-center w-10 h-10 rounded-full border transition-all duration-200 ${
                   s.highlight
-                    ? "border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-white scale-110"
+                    ? "border-brand-orange text-brand-orange hover:bg-brand-orange hover:text-on-brand scale-110"
                     : "border-off-white/20 text-off-white/50 hover:border-brand-orange hover:text-brand-orange"
                 }`}
               >
@@ -186,19 +187,25 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="border-t border-off-white/10 pt-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <p className="eyebrow text-off-white/30">
+          <p className="eyebrow text-off-white/50">
             Built in Nairobi · Now in Hamina · © 2026 Rodgers T. Momanyi
           </p>
-          <div className="flex gap-6">
-            <a href="/blog" className="eyebrow text-off-white/30 hover:text-off-white/70 transition-colors">
+          <div className="flex flex-wrap gap-6">
+            <Link href="/sandglass" className="eyebrow text-off-white/50 hover:text-off-white transition-colors">
+              Sandglass
+            </Link>
+            <Link href="/support" className="eyebrow text-off-white/50 hover:text-off-white transition-colors">
+              Support
+            </Link>
+            <Link href="/blog" className="eyebrow text-off-white/50 hover:text-off-white transition-colors">
               Blog
-            </a>
-            <a href="#about" className="eyebrow text-off-white/30 hover:text-off-white/70 transition-colors">
+            </Link>
+            <Link href="/#about" className="eyebrow text-off-white/50 hover:text-off-white transition-colors">
               About
-            </a>
-            <a href="#contact" className="eyebrow text-off-white/30 hover:text-off-white/70 transition-colors">
+            </Link>
+            <Link href="/#contact" className="eyebrow text-off-white/50 hover:text-off-white transition-colors">
               Contact
-            </a>
+            </Link>
           </div>
         </div>
       </div>

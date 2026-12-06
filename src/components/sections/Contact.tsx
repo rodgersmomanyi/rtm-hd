@@ -248,7 +248,7 @@ export function Contact() {
                     <button
                       type="submit"
                       disabled={formState === "loading"}
-                      className="w-full bg-brand-orange text-white font-display font-bold py-4 rounded-xl hover:bg-brand-orange/90 transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full bg-brand-orange text-on-brand font-display font-bold py-4 rounded-xl hover:bg-brand-orange/90 transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                       style={{ fontSize: "1rem", letterSpacing: "-0.01em" }}
                     >
                       {formState === "loading" ? "Sending…" : "Send Message →"}

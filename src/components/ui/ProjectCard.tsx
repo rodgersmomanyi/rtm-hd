@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/projects";
@@ -12,6 +13,30 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const titleId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const trigger = triggerRef.current;
+    closeRef.current?.focus();
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      trigger?.focus();
+    };
+  }, [open]);
+
+  const onTriggerKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setOpen(true);
+    }
+  };
 
   return (
     <>
@@ -20,7 +45,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+        ref={triggerRef}
         onClick={() => setOpen(true)}
+        onKeyDown={onTriggerKey}
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        aria-label={`${project.title} — view case study`}
         data-cursor-arrow
         className="group relative aspect-[4/3] rounded-2xl overflow-hidden cursor-pointer"
         style={{ backgroundColor: project.color }}
@@ -91,6 +122,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             onClick={(e) => e.target === e.currentTarget && setOpen(false)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
               initial={{ y: 80, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 80, opacity: 0 }}
@@ -103,6 +137,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     {project.client} · {project.year}
                   </div>
                   <h2
+                    id={titleId}
                     className="font-display font-black text-[var(--fg)]"
                     style={{ fontSize: "clamp(1.4rem, 4vw, 2.2rem)", letterSpacing: "-0.03em" }}
                   >
@@ -110,6 +145,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                   </h2>
                 </div>
                 <button
+                  ref={closeRef}
                   onClick={() => setOpen(false)}
                   className="p-2 rounded-full border border-[var(--border)] hover:border-brand-orange transition-colors ml-4 shrink-0"
                   aria-label="Close"

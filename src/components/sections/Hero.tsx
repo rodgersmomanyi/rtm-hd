@@ -16,7 +16,7 @@ const HeroBlob = dynamic(
 const LINES = [["RODGERS", "T."], ["MOMANYI"]];
 
 export function Hero() {
-  const headlineRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
   const subRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const [imgError, setImgError] = useState(false);
@@ -91,17 +91,17 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto max-w-[1400px] w-full px-6 md:px-10">
         {/* Eyebrow */}
-        <div ref={subRef} className="opacity-0 mb-6 md:mb-8">
+        <div ref={subRef} className="hero-reveal opacity-0 mb-6 md:mb-8">
           <span className="eyebrow text-brand-orange">
             NETWORK ENGINEER · OPTICAL INFRASTRUCTURE · CYBERSECURITY
           </span>
         </div>
 
-        {/* Giant headline */}
-        <div ref={headlineRef} className="mb-8">
+        {/* Giant headline — spans inside the h1, which may only hold phrasing content */}
+        <h1 ref={headlineRef} className="mb-8" aria-label="Rodgers T. Momanyi — RTM-HD">
           {LINES.map((words, li) => (
-            <div key={li} className="overflow-hidden">
-              <div className="flex flex-wrap gap-x-[0.15em]">
+            <span key={li} className="block overflow-hidden">
+              <span className="flex flex-wrap gap-x-[0.15em]">
                 {words.map((word, wi) => (
                   <span
                     key={wi}
@@ -115,29 +115,29 @@ export function Hero() {
                     {word}
                   </span>
                 ))}
-              </div>
-            </div>
+              </span>
+            </span>
           ))}
 
           {/* RTM-HD accent */}
-          <div className="overflow-hidden mt-2">
+          <span className="block overflow-hidden mt-2">
             <span
               className="hero-word inline-block opacity-0 font-display font-black"
               style={{
                 fontSize: "clamp(2rem, 6vw, 7rem)",
                 lineHeight: 1,
                 letterSpacing: "-0.04em",
-                color: "#FF6A1A",
-                WebkitTextStroke: "1px #FF6A1A",
+                color: "var(--color-brand-orange)",
+                WebkitTextStroke: "1px var(--color-brand-orange)",
               }}
             >
               RTM-HD
             </span>
-          </div>
-        </div>
+          </span>
+        </h1>
 
         {/* Google countdown */}
-        <div ref={countdownRef} className="opacity-0 mb-10">
+        <div ref={countdownRef} className="hero-reveal opacity-0 mb-10">
           <div className="inline-flex items-center gap-5 glass rounded-2xl px-5 py-4">
             {/* Noogler portrait avatar */}
             <div className="relative shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border-2 border-brand-orange/40">
@@ -171,12 +171,12 @@ export function Hero() {
         </div>
 
         {/* CTAs */}
-        <div ref={ctaRef} className="opacity-0 flex flex-wrap gap-4">
+        <div ref={ctaRef} className="hero-reveal opacity-0 flex flex-wrap gap-4">
           <MagneticButton>
             <a
               href="#projects"
               data-cursor-arrow
-              className="inline-flex items-center gap-2 bg-brand-orange text-white font-display font-bold px-7 py-3.5 rounded-full hover:bg-brand-orange/90 transition-colors duration-200"
+              className="inline-flex items-center gap-2 bg-brand-orange text-on-brand font-display font-bold px-7 py-3.5 rounded-full hover:bg-brand-orange/90 transition-colors duration-200"
               style={{ fontSize: "clamp(0.85rem, 1.5vw, 1rem)" }}
             >
               View My Work

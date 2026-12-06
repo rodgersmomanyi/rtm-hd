@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
+import { routeMetadata } from "@/lib/seo";
 
 /* ── Release facts — read from the shipped APK, keep in sync with public/sandglass/ ── */
 const APK = {
@@ -15,31 +16,24 @@ const APK = {
   signer: "CN=Rodgers Momanyi, OU=IT, O=RTM-HD",
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = routeMetadata({
+  path: "/sandglass",
   title: "Sandglass",
   description:
     "Sandglass is a calendar-driven hourglass — a Chrome extension and a native Android app that pour the time until your next event through live falling sand.",
-  alternates: {
-    canonical: "https://rtmhd.tech/sandglass",
-  },
-  openGraph: {
-    title: "Sandglass — a calendar-driven hourglass",
-    description:
-      "A Chrome extension and a native Android app that pour the time until your next event through live falling sand. Download the Android APK.",
-    url: "https://rtmhd.tech/sandglass",
-    siteName: "RTM-HD",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Sandglass — a calendar-driven hourglass by RTM-HD",
-      },
-    ],
-  },
-};
+  shareTitle: "Sandglass — a calendar-driven hourglass",
+  shareDescription:
+    "A Chrome extension and a native Android app that pour the time until your next event through live falling sand. Download the Android APK.",
+  keywords: [
+    "Sandglass",
+    "calendar hourglass",
+    "calendar countdown",
+    "Chrome extension",
+    "Android app",
+    "Pomodoro timer",
+    "RTM-HD",
+  ],
+});
 
 const features: {
   tag: string;
@@ -65,7 +59,7 @@ const features: {
       "Reads the calendars already on your phone via Android's CalendarContract — Google, Outlook, whatever syncs to the device.",
   },
   {
-    tag: "Android",
+    tag: "App + Extension",
     title: "ICS feeds",
     body:
       "Subscribe to any .ics calendar URL — public holiday feeds, team schedules, sports fixtures — and count down to those too.",
@@ -78,9 +72,9 @@ const features: {
   },
   {
     tag: "Extension",
-    title: "Daily Bing wallpaper",
+    title: "Daily background",
     body:
-      "The Chrome extension turns every new tab into the hourglass, set against Bing's photo of the day.",
+      "The Chrome extension's full-page dashboard (toolbar icon → Dashboard, or Alt+Shift+G) sits on Bing's photo of the day, with a side panel and a toolbar countdown badge beside it.",
   },
 ];
 
@@ -99,7 +93,7 @@ const jsonLd = {
 export default function SandglassPage() {
   return (
     <>
-      <main className="min-h-screen bg-[var(--bg)] pt-28 pb-0 relative overflow-hidden">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-[var(--bg)] pt-28 pb-0 relative overflow-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -142,8 +136,8 @@ export default function SandglassPage() {
             className="text-[var(--fg)] opacity-70 max-w-2xl mb-12"
             style={{ fontSize: "1.05rem", lineHeight: 1.7 }}
           >
-            Sandglass is a calendar-driven hourglass — a Chrome new-tab extension and a
-            native Android app. It looks at what&apos;s next on your schedule and pours the
+            Sandglass is a calendar-driven hourglass — a Chrome extension and a native
+            Android app. It looks at what&apos;s next on your schedule and pours the
             remaining time through a live hourglass, grain by grain, so you can see a
             meeting approaching instead of reading it off a clock.
           </p>
@@ -154,7 +148,7 @@ export default function SandglassPage() {
               href={APK.href}
               download
               data-cursor-arrow
-              className="inline-flex items-center gap-2 bg-brand-orange text-white font-display font-bold px-7 py-3.5 rounded-full hover:bg-brand-orange/90 transition-colors duration-200"
+              className="inline-flex items-center gap-2 bg-brand-orange text-on-brand font-display font-bold px-7 py-3.5 rounded-full hover:bg-brand-orange/90 transition-colors duration-200"
               style={{ fontSize: "clamp(0.85rem, 1.5vw, 1rem)" }}
             >
               Download the Android APK
@@ -183,12 +177,12 @@ export default function SandglassPage() {
             </span>
           </div>
 
-          <p className="eyebrow text-[var(--fg)] opacity-50 mb-3">
+          <p className="eyebrow text-[var(--fg)] opacity-70 mb-3">
             v{APK.version} · {APK.sizeLabel} · {APK.minAndroid}
           </p>
 
           <p
-            className="text-[var(--fg)] opacity-50 max-w-2xl mb-2"
+            className="text-[var(--fg)] opacity-70 max-w-2xl mb-2"
             style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
           >
             The APK is signed with my developer certificate. Android will warn you about
@@ -196,18 +190,18 @@ export default function SandglassPage() {
             listing is live.
           </p>
           <p
-            className="text-[var(--fg)] opacity-50 max-w-2xl mb-2"
+            className="text-[var(--fg)] opacity-70 max-w-2xl mb-2"
             style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
           >
             Sandglass is free, with no ads and no tracking. If it earns a place in your
             day, you can{" "}
-            <Link href="/support" className="underline underline-offset-4 opacity-90">
+            <Link href="/support" className="underline underline-offset-4">
               support the developer
             </Link>
             .
           </p>
           <p
-            className="text-[var(--fg)] opacity-50 max-w-2xl mb-16"
+            className="text-[var(--fg)] opacity-70 max-w-2xl mb-16"
             style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
           >
             The extension isn&apos;t on the Chrome Web Store yet, so there&apos;s no store
@@ -226,7 +220,7 @@ export default function SandglassPage() {
                   className="border border-[var(--border)] rounded-2xl p-7 hover:border-brand-orange transition-colors duration-300"
                 >
                   <span
-                    className="inline-block px-3 py-1 rounded-full bg-brand-orange/10 text-brand-orange mb-4"
+                    className="inline-block px-3 py-1 rounded-full border border-brand-orange/40 text-brand-orange mb-4"
                     style={{
                       fontSize: "0.65rem",
                       fontWeight: 700,
@@ -254,7 +248,7 @@ export default function SandglassPage() {
           </div>
 
           {/* ── Verify the download ── */}
-          <div className="glass rounded-2xl p-7 md:p-8 mb-24">
+          <div className="glass rounded-2xl p-7 md:p-8 mb-12">
             <span className="eyebrow text-brand-orange block mb-4">
               Verify your download
             </span>
@@ -262,21 +256,21 @@ export default function SandglassPage() {
               className="grid grid-cols-1 md:grid-cols-[max-content_1fr] gap-x-8 gap-y-2 font-mono text-[var(--fg)]"
               style={{ fontSize: "0.8rem", lineHeight: 1.7 }}
             >
-              <dt className="opacity-50">File</dt>
+              <dt className="opacity-70">File</dt>
               <dd className="break-all">{APK.file}</dd>
-              <dt className="opacity-50">Version</dt>
+              <dt className="opacity-70">Version</dt>
               <dd>{APK.version}</dd>
-              <dt className="opacity-50">Size</dt>
+              <dt className="opacity-70">Size</dt>
               <dd>
                 {APK.sizeBytes} ({APK.sizeLabel})
               </dd>
-              <dt className="opacity-50">SHA-256</dt>
+              <dt className="opacity-70">SHA-256</dt>
               <dd className="break-all">{APK.sha256}</dd>
-              <dt className="opacity-50">Signed by</dt>
+              <dt className="opacity-70">Signed by</dt>
               <dd className="break-all">{APK.signer}</dd>
             </dl>
             <p
-              className="text-[var(--fg)] opacity-50 mt-4"
+              className="text-[var(--fg)] opacity-70 mt-4"
               style={{ fontSize: "0.8rem", lineHeight: 1.6 }}
             >
               Check it yourself: <code className="font-mono">certutil -hashfile {APK.file} SHA256</code> on
@@ -284,6 +278,18 @@ export default function SandglassPage() {
               must match the one above.
             </p>
           </div>
+
+          <p
+            className="text-[var(--fg)] opacity-70 max-w-2xl mb-24"
+            style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
+          >
+            <strong>
+              Sandglass is an independent project. It is not affiliated with, endorsed by,
+              or sponsored by Google LLC or Microsoft Corporation.
+            </strong>{" "}
+            Google, Google Calendar and Chrome are trademarks of Google LLC; Bing is a
+            trademark of Microsoft Corporation.
+          </p>
         </div>
       </main>
       <Footer />

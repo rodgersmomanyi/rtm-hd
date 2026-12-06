@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Play, X } from "lucide-react";
@@ -8,6 +9,29 @@ import type { VideoCard as VideoCardType } from "@/lib/youtube";
 
 export function VideoCard({ video }: { video: VideoCardType }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const trigger = triggerRef.current;
+    closeRef.current?.focus();
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      trigger?.focus();
+    };
+  }, [lightboxOpen]);
+
+  const onTriggerKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setLightboxOpen(true);
+    }
+  };
 
   return (
     <>
@@ -15,7 +39,13 @@ export function VideoCard({ video }: { video: VideoCardType }) {
         whileHover={{ scale: 1.03 }}
         transition={{ duration: 0.25 }}
         className="group relative rounded-2xl overflow-hidden bg-brand-blue-deep aspect-video cursor-pointer"
+        ref={triggerRef}
         onClick={() => setLightboxOpen(true)}
+        onKeyDown={onTriggerKey}
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        aria-label={`Play video: ${video.title}`}
         data-cursor-play
       >
         <Image
@@ -59,10 +89,14 @@ export function VideoCard({ video }: { video: VideoCardType }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={video.title}
             className="fixed inset-0 z-[3000] bg-ink/90 backdrop-blur-md flex items-center justify-center p-4"
             onClick={(e) => e.target === e.currentTarget && setLightboxOpen(false)}
           >
             <button
+              ref={closeRef}
               onClick={() => setLightboxOpen(false)}
               className="absolute top-5 right-5 p-2 rounded-full glass-dark text-white hover:border-brand-orange hover:text-brand-orange transition-all duration-200"
               aria-label="Close video"
