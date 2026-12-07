@@ -101,7 +101,12 @@ export function Hero() {
         <h1 ref={headlineRef} className="mb-8" aria-label="Rodgers T. Momanyi — RTM-HD">
           {LINES.map((words, li) => (
             <span key={li} className="block overflow-hidden">
-              <span className="flex flex-wrap gap-x-[0.15em]">
+              {/* The gap is in em, so this box carries the headline size too:
+                  at the inherited 16px it was ~2px and the name read "RODGERST." */}
+              <span
+                className="flex flex-wrap gap-x-[0.2em]"
+                style={{ fontSize: "clamp(3.2rem, 11.5vw, 13rem)" }}
+              >
                 {words.map((word, wi) => (
                   <span
                     key={wi}
