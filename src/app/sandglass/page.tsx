@@ -6,13 +6,13 @@ import { HourglassIllustration } from "@/components/ui/HourglassIllustration";
 
 /* ── Release facts — read from the shipped APK, keep in sync with public/sandglass/ ── */
 const APK = {
-  version: "1.0.1",
-  file: "sandglass-1.0.1.apk",
-  href: "/sandglass/sandglass-1.0.1.apk",
+  version: "1.0.2",
+  file: "sandglass-1.0.2.apk",
+  href: "/sandglass/sandglass-1.0.2.apk",
   sizeLabel: "2.7 MB",
-  sizeBytes: "2,805,824 bytes",
+  sizeBytes: "2,805,852 bytes",
   sha256:
-    "68a676d7bf61aa3c994da9c44c51ad4461397858a59df569b3d3dc658217d9e5",
+    "c188db2eb602ec54401b541956dd2190a29fa2083d122807ebdc129e72d0cac0",
   minAndroid: "Android 8.0 or newer",
   signer: "CN=Rodgers Momanyi, OU=IT, O=RTM-HD",
   // apksigner verify --print-certs: "certificate SHA-256 digest"

@@ -253,7 +253,7 @@ export function Podcasts() {
             >
               Season {season}
               {season === maxSeason && (
-                <span className="ml-2 px-1.5 py-0.5 rounded bg-white/20 text-white"
+                <span className="ml-2 px-1.5 py-0.5 rounded border border-current/40"
                   style={{ fontSize: "0.6rem", fontWeight: 700 }}>
                   LATEST
                 </span>
