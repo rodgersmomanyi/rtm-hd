@@ -72,6 +72,19 @@ Host, user and SSH key come from the `HOST`, `USERNAME` and `SSH_KEY` repo secre
 
 Environment variables live in `.env.local` on the server, not in the repo.
 
+The contact form's rate limit (`src/app/api/contact/route.ts`) keys on the **last** `X-Forwarded-For`
+hop, so the nginx `location` that proxies to the app must set it:
+
+```nginx
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;   # or $remote_addr
+```
+
+Either form puts the real client address last. Without it nginx forwards the client's own
+`X-Forwarded-For` untouched, so the last hop is whatever the sender typed and the limit can be
+bypassed (with no such header at all, Next.js fills in nginx's address and every visitor shares one
+bucket). The server config is not in this repo and has not been checked from here; confirm it on the
+VPS when changing either side.
+
 ---
 
 ## Tech Stack

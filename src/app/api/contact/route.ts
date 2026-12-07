@@ -51,12 +51,12 @@ function sweep() {
 export async function POST(req: NextRequest) {
   sweep();
 
-  // nginx sits in front of this app, so the real client IP is the first
-  // x-forwarded-for hop rather than the socket address.
+  // nginx sits in front of this app. Earlier X-Forwarded-For hops are whatever
+  // the client sent; only the last one is appended by nginx itself, whether it
+  // appends ($proxy_add_x_forwarded_for) or overwrites ($remote_addr). X-Real-IP
+  // is not trusted: if nginx does not set it, the client's own value passes through.
   const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") ||
-    "unknown";
+    req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() || "unknown";
 
   const limit = rateLimit(ip);
   if (!limit.ok) {

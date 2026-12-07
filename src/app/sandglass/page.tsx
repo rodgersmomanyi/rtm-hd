@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { routeMetadata } from "@/lib/seo";
+import { HourglassIllustration } from "@/components/ui/HourglassIllustration";
 
 /* ── Release facts — read from the shipped APK, keep in sync with public/sandglass/ ── */
 const APK = {
@@ -14,6 +15,9 @@ const APK = {
     "68a676d7bf61aa3c994da9c44c51ad4461397858a59df569b3d3dc658217d9e5",
   minAndroid: "Android 8.0 or newer",
   signer: "CN=Rodgers Momanyi, OU=IT, O=RTM-HD",
+  // apksigner verify --print-certs: "certificate SHA-256 digest"
+  certSha256:
+    "ed41b0fe1fdc63be294f7e181b1bbe4b2c04a1fb9a29d441dd90917d3d7189d4",
 };
 
 export const metadata: Metadata = routeMetadata({
@@ -114,22 +118,25 @@ export default function SandglassPage() {
 
         <div className="relative z-10 mx-auto max-w-[1100px] px-6 md:px-10">
           {/* ── Header ── */}
-          <div className="mb-10">
-            <span className="eyebrow text-brand-orange block mb-4">
-              Side Project · Android + Chrome
-            </span>
-            <h1
-              className="font-display font-black text-[var(--fg)]"
-              style={{
-                fontSize: "clamp(2.5rem, 8vw, 6rem)",
-                letterSpacing: "-0.04em",
-                lineHeight: 0.95,
-              }}
-            >
-              Your calendar,
-              <br />
-              <span className="text-brand-orange">as falling sand.</span>
-            </h1>
+          <div className="mb-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div>
+              <span className="eyebrow text-brand-orange block mb-4">
+                Side Project · Android + Chrome
+              </span>
+              <h1
+                className="font-display font-black text-[var(--fg)]"
+                style={{
+                  fontSize: "clamp(2.5rem, 8vw, 6rem)",
+                  letterSpacing: "-0.04em",
+                  lineHeight: 0.95,
+                }}
+              >
+                Your calendar,
+                <br />
+                <span className="text-brand-orange">as falling sand.</span>
+              </h1>
+            </div>
+            <HourglassIllustration className="w-32 md:w-44 shrink-0" />
           </div>
 
           <p
@@ -181,14 +188,48 @@ export default function SandglassPage() {
             v{APK.version} · {APK.sizeLabel} · {APK.minAndroid}
           </p>
 
-          <p
-            className="text-[var(--fg)] opacity-70 max-w-2xl mb-2"
-            style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
-          >
-            The APK is signed with my developer certificate. Android will warn you about
-            installing apps from outside Google Play — that&apos;s expected until the Play
-            listing is live.
-          </p>
+          {/* ── Install ── */}
+          <div className="max-w-2xl mb-6 mt-6">
+            <h2 className="eyebrow text-brand-orange mb-3">Install on Android</h2>
+            <ol
+              className="list-decimal pl-5 space-y-1.5 text-[var(--fg)] opacity-80"
+              style={{ fontSize: "0.9rem", lineHeight: 1.6 }}
+            >
+              <li>Open this page on your Android phone and tap Download.</li>
+              <li>
+                Open the downloaded file. When Android asks, allow your browser to install
+                unknown apps.
+              </li>
+              <li>Tap Install. Play Protect may offer to scan the app first.</li>
+            </ol>
+            <p
+              className="text-[var(--fg)] opacity-70 mt-3"
+              style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
+            >
+              Android warns you about any app installed from outside Google Play; that is
+              expected here. The APK is signed with my developer certificate, and you can
+              check it against the fingerprint under &ldquo;Verify your download&rdquo; below.
+            </p>
+            <p
+              className="text-[var(--fg)] opacity-70 mt-3"
+              style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
+            >
+              <strong>On an iPhone or iPad?</strong> There is no iOS version, and an APK
+              cannot be installed on iOS.{" "}
+              <strong>On a computer?</strong>{" "}The APK is for Android phones and tablets: open
+              rtmhd.tech/sandglass on your Android device to install it there. The desktop
+              version is the Chrome extension, which isn&apos;t published yet.
+            </p>
+            <p
+              className="text-[var(--fg)] opacity-70 mt-3"
+              style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
+            >
+              <strong>Updates.</strong> The app does not update itself. New versions are
+              published here as a new APK; install it over the old one, which Android allows
+              only when the new file carries the same signing certificate. If Sandglass is
+              ever listed on Google Play, this page will say how to move to it.
+            </p>
+          </div>
           <p
             className="text-[var(--fg)] opacity-70 max-w-2xl mb-2"
             style={{ fontSize: "0.85rem", lineHeight: 1.6 }}
@@ -210,9 +251,9 @@ export default function SandglassPage() {
 
           {/* ── Features ── */}
           <div className="mb-16">
-            <span className="eyebrow text-brand-orange block mb-6">
+            <h2 className="eyebrow text-brand-orange block mb-6">
               What it does
-            </span>
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
               {features.map((f) => (
                 <div
@@ -230,12 +271,12 @@ export default function SandglassPage() {
                   >
                     {f.tag}
                   </span>
-                  <h2
+                  <h3
                     className="font-display font-bold text-[var(--fg)] mb-2"
                     style={{ fontSize: "1.1rem", letterSpacing: "-0.02em" }}
                   >
                     {f.title}
-                  </h2>
+                  </h3>
                   <p
                     className="text-[var(--fg)] opacity-60"
                     style={{ fontSize: "0.9rem", lineHeight: 1.6 }}
@@ -249,9 +290,9 @@ export default function SandglassPage() {
 
           {/* ── Verify the download ── */}
           <div className="glass rounded-2xl p-7 md:p-8 mb-12">
-            <span className="eyebrow text-brand-orange block mb-4">
+            <h2 className="eyebrow text-brand-orange block mb-4">
               Verify your download
-            </span>
+            </h2>
             <dl
               className="grid grid-cols-1 md:grid-cols-[max-content_1fr] gap-x-8 gap-y-2 font-mono text-[var(--fg)]"
               style={{ fontSize: "0.8rem", lineHeight: 1.7 }}
@@ -268,6 +309,8 @@ export default function SandglassPage() {
               <dd className="break-all">{APK.sha256}</dd>
               <dt className="opacity-70">Signed by</dt>
               <dd className="break-all">{APK.signer}</dd>
+              <dt className="opacity-70">Signing certificate SHA-256</dt>
+              <dd className="break-all">{APK.certSha256}</dd>
             </dl>
             <p
               className="text-[var(--fg)] opacity-70 mt-4"
@@ -276,6 +319,45 @@ export default function SandglassPage() {
               Check it yourself: <code className="font-mono">certutil -hashfile {APK.file} SHA256</code> on
               Windows, or <code className="font-mono">sha256sum {APK.file}</code> on Linux/macOS. The digest
               must match the one above.
+            </p>
+            <p
+              className="text-[var(--fg)] opacity-70 mt-2"
+              style={{ fontSize: "0.8rem", lineHeight: 1.6 }}
+            >
+              A signer name can be copied into any certificate; the fingerprint cannot. With the
+              Android SDK build-tools installed, run{" "}
+              <code className="font-mono break-all">apksigner verify --print-certs {APK.file}</code>{" "}
+              and compare its &ldquo;certificate SHA-256 digest&rdquo; line with the fingerprint above.
+              Both values are served from this site, so they show the file arrived as published
+              here; they cannot vouch for the site itself.
+            </p>
+          </div>
+
+          {/* ── Privacy ── */}
+          <div className="max-w-2xl mb-12">
+            <h2 className="eyebrow text-brand-orange block mb-4">Privacy</h2>
+            <p
+              className="text-[var(--fg)] opacity-70 mb-3"
+              style={{ fontSize: "0.9rem", lineHeight: 1.6 }}
+            >
+              The Chrome extension asks for read-only access to your Google Calendar so it can
+              show your upcoming events and count down to the next one. It cannot change
+              anything on your calendar. Your browser fetches the events directly from Google
+              and keeps them in the browser; nothing is sent to me, and there is no Sandglass
+              server.
+            </p>
+            <p
+              className="text-[var(--fg)] opacity-70"
+              style={{ fontSize: "0.9rem", lineHeight: 1.6 }}
+            >
+              Full details:{" "}
+              <Link href="/sandglass/privacy" className="underline underline-offset-4">
+                Chrome extension privacy policy
+              </Link>{" "}
+              ·{" "}
+              <Link href="/sandglass/privacy-android" className="underline underline-offset-4">
+                Android app privacy policy
+              </Link>
             </p>
           </div>
 
