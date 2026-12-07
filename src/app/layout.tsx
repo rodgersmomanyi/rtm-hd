@@ -99,59 +99,11 @@ export const metadata: Metadata = {
    under reduced motion. Storage throws when site data is blocked. */
 const introScript = `try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("intro-played")){document.documentElement.dataset.intro=""}}catch(e){}`;
 
+/* The Person node (with worksFor) lives on the home page only: the product
+   routes are the Sandglass extension's home page and privacy URL. */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://rtmhd.tech/#person",
-      "name": "Rodgers T. Momanyi",
-      "alternateName": "RTM-HD",
-      "url": "https://rtmhd.tech",
-      "image": {
-        "@type": "ImageObject",
-        "url": "https://rtmhd.tech/rodgers.jpg",
-        "width": 800,
-        "height": 1000,
-      },
-      "jobTitle": "Data Center Technician III",
-      "description": "Network Engineer with 8+ years delivering resilient ISP, enterprise, and cloud networks, and former lead of a 19-member multidisciplinary team. Data Center Technician III at Google's Hamina, Finland campus since July 2026.",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Google",
-        "url": "https://www.google.com",
-      },
-      "alumniOf": [
-        { "@type": "Organization", "name": "Juniper Networks" },
-        { "@type": "Organization", "name": "Huawei" },
-        { "@type": "Organization", "name": "Microsoft Azure" },
-        { "@type": "Organization", "name": "Google Cloud" },
-      ],
-      "knowsAbout": [
-        "Network Engineering",
-        "BGP Routing",
-        "MPLS",
-        "DWDM Optical Networks",
-        "Cybersecurity",
-        "ISP Infrastructure",
-        "Data Center Operations",
-        "Cloud Networking",
-        "OSS BSS Systems",
-        "SLA Management",
-        "Network Automation",
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Hamina",
-        "addressCountry": "FI",
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/rodgers-momanyi-40033866/",
-        "https://www.youtube.com/@RTM-HD",
-        "https://github.com/RTM-HD",
-        "https://x.com/RTM_HD",
-      ],
-    },
     {
       "@type": "WebSite",
       "@id": "https://rtmhd.tech/#website",

@@ -14,6 +14,58 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://rtmhd.tech/#person",
+  "name": "Rodgers T. Momanyi",
+  "alternateName": "RTM-HD",
+  "url": "https://rtmhd.tech",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://rtmhd.tech/rodgers.jpg",
+    "width": 800,
+    "height": 1000,
+  },
+  "jobTitle": "Data Center Technician III",
+  "description": "Network Engineer with 8+ years delivering resilient ISP, enterprise, and cloud networks, and former lead of a 19-member multidisciplinary team. Data Center Technician III at Google's Hamina, Finland campus since July 2026.",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Google",
+    "url": "https://www.google.com",
+  },
+  "alumniOf": [
+    { "@type": "Organization", "name": "Juniper Networks" },
+    { "@type": "Organization", "name": "Huawei" },
+    { "@type": "Organization", "name": "Microsoft Azure" },
+    { "@type": "Organization", "name": "Google Cloud" },
+  ],
+  "knowsAbout": [
+    "Network Engineering",
+    "BGP Routing",
+    "MPLS",
+    "DWDM Optical Networks",
+    "Cybersecurity",
+    "ISP Infrastructure",
+    "Data Center Operations",
+    "Cloud Networking",
+    "OSS BSS Systems",
+    "SLA Management",
+    "Network Automation",
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Hamina",
+    "addressCountry": "FI",
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/rodgers-momanyi-40033866/",
+    "https://www.youtube.com/@RTM-HD",
+    "https://github.com/RTM-HD",
+    "https://x.com/RTM_HD",
+  ],
+};
+
 const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -59,6 +111,10 @@ export default function Home() {
   return (
     <>
       <main id="main-content" tabIndex={-1}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}

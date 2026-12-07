@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer } from "@/components/layout/Footer";
+import { ProductFooter } from "@/components/layout/ProductFooter";
 import { support, anyRailConfigured } from "@/lib/support";
-import { routeMetadata } from "@/lib/seo";
+import { routeMetadata, sandglassShareImage } from "@/lib/seo";
 
 export const metadata: Metadata = routeMetadata({
   path: "/support",
@@ -10,6 +10,7 @@ export const metadata: Metadata = routeMetadata({
   description:
     "Sandglass and my other tools are free and independent. If they earn a place in your day, you can support their development here.",
   keywords: ["Sandglass", "support the developer", "donate", "independent software", "RTM-HD"],
+  image: sandglassShareImage,
 });
 
 /* Theme-aware rail: the glass tokens flip with html.dark, so the card reads
@@ -92,7 +93,7 @@ export default function SupportPage() {
           )}
         </section>
       </main>
-      <Footer />
+      <ProductFooter />
     </>
   );
 }

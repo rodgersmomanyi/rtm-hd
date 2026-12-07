@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Footer } from "@/components/layout/Footer";
+import { ProductFooter } from "@/components/layout/ProductFooter";
 import { routeMetadata } from "@/lib/seo";
 import { HourglassIllustration } from "@/components/ui/HourglassIllustration";
 
@@ -37,6 +37,7 @@ export const metadata: Metadata = routeMetadata({
     "Pomodoro timer",
     "RTM-HD",
   ],
+  image: "segment-file",
 });
 
 const features: {
@@ -374,7 +375,7 @@ export default function SandglassPage() {
           </p>
         </div>
       </main>
-      <Footer />
+      <ProductFooter />
     </>
   );
 }
