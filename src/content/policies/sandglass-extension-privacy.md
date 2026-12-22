@@ -194,7 +194,8 @@ Settings → Background, and switching the background off ends it.
 - **No other site is accessible to Sandglass until you add a feed.** `https://*/*`
   is declared as an *optional* host permission, and Chrome only grants it in
   response to your click on **Add calendar**. Decline the prompt and the extension
-  holds no access to that site.
+  holds no access to that site. If you later take that access away, pressing ↻ on
+  the feed's row asks for the same permission for the same site again.
 - **The wildcard itself is never requested.** When you add a feed, the extension
   asks Chrome for the single origin of the URL you pasted — `https://that.host/*`
   and nothing else. The wildcard exists in the manifest only because a calendar
