@@ -76,7 +76,6 @@ export const metadata: Metadata = {
     title: "Rodgers T. Momanyi — RTM-HD",
     description:
       "Network Engineer · Google Data Center Technician III · Hamina, Finland",
-    creator: "@RTM_HD",
     images: ["/opengraph-image"],
   },
   robots: {

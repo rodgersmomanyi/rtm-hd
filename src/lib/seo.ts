@@ -48,7 +48,6 @@ export function routeMetadata({
       card: "summary_large_image",
       title: shareTitle,
       description: shareDescription,
-      creator: "@RTM_HD",
       ...(image === "segment-file" ? {} : { images: [image.url] }),
     },
   };

@@ -61,8 +61,8 @@ const personJsonLd = {
   "sameAs": [
     "https://www.linkedin.com/in/rodgers-momanyi-40033866/",
     "https://www.youtube.com/@RTM-HD",
-    "https://github.com/RTM-HD",
-    "https://x.com/RTM_HD",
+    "https://github.com/rodgersmomanyi",
+    "https://www.instagram.com/rodgersmaverick/",
   ],
 };
 
