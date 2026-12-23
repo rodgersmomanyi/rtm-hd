@@ -13,7 +13,7 @@ export function Experience() {
     <section
       id="experience"
       aria-label="Experience timeline"
-      className="py-24 md:py-36 section-dark"
+      className="py-24 md:py-36 section-dark relative overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <motion.div

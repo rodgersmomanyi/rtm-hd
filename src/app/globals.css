@@ -315,6 +315,8 @@ html[data-intro] #intro-overlay {
   font-size: 1.05rem;
   line-height: 1.72;
   max-width: 65ch;
+  /* A bare web address has nowhere to wrap and would widen a narrow phone. */
+  overflow-wrap: break-word;
 }
 
 .prose-content h1,
