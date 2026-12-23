@@ -143,9 +143,11 @@ export function Hero() {
 
         {/* Google countdown */}
         <div ref={countdownRef} className="hero-reveal opacity-0 mb-10">
-          <div className="inline-flex items-center gap-5 glass rounded-2xl px-5 py-4">
+          {/* Below 416px the clock is wider than the space beside the portrait,
+              so it takes a row of its own under it. */}
+          <div className="inline-grid grid-cols-[auto_1fr] items-center gap-x-5 glass rounded-2xl px-4 min-[416px]:px-5 py-4">
             {/* Noogler portrait avatar */}
-            <div className="relative shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border-2 border-brand-orange/40">
+            <div className="relative min-[416px]:row-span-2 w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border-2 border-brand-orange/40">
               {/* Fallback initials */}
               <div className="absolute inset-0 bg-brand-blue flex items-center justify-center">
                 <span className="font-display font-black text-off-white text-xl">RT</span>
@@ -170,6 +172,9 @@ export function Hero() {
               <div className="eyebrow text-[var(--fg)] opacity-60 mb-4">
                 GOOGLE LPP · HAMINA DATA CENTER FSA1 · HAMINA, FINLAND 🇫🇮
               </div>
+            </div>
+
+            <div className="col-span-2 min-[416px]:col-span-1">
               <CountdownClock />
             </div>
           </div>

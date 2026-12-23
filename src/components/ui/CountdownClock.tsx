@@ -119,7 +119,7 @@ export function CountdownClock() {
           ? "TIME AT GOOGLE HAMINA 🚀"
           : "COUNTDOWN TO DAY ONE"}
       </div>
-      <div className="flex items-end gap-1.5 md:gap-2">
+      <div className="flex items-end gap-1 min-[416px]:gap-1.5 md:gap-2">
       {/* Days */}
       <div className="text-center">
         <TickDigit value={pad(timeLeft.days)} large />
