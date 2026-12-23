@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+import { SideProjectCard } from "@/components/ui/SideProjectCard";
 import { projects } from "@/lib/projects";
+import { sideProjects } from "@/lib/sideProjects";
 
 export function Projects() {
   const headRef = useRef<HTMLDivElement>(null);
@@ -46,80 +47,12 @@ export function Projects() {
           ))}
         </div>
 
-        {/* Side project — Sandglass */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 md:mt-12"
-        >
-          <Link
-            href="/sandglass"
-            data-cursor-arrow
-            className="group flex flex-col md:flex-row md:items-center md:justify-between gap-4 border border-[var(--border)] rounded-2xl p-7 md:p-8 hover:border-brand-orange transition-colors duration-300"
-          >
-            <div>
-              <span className="eyebrow text-brand-orange block mb-2">
-                Side Project · Android + Chrome
-              </span>
-              <h3
-                className="font-display font-bold text-[var(--fg)] group-hover:text-brand-orange transition-colors mb-1"
-                style={{ fontSize: "clamp(1.1rem, 2.5vw, 1.5rem)", letterSpacing: "-0.02em" }}
-              >
-                Sandglass
-              </h3>
-              <p
-                className="text-[var(--fg)] opacity-60"
-                style={{ fontSize: "0.95rem", lineHeight: 1.6 }}
-              >
-                A calendar-driven hourglass — your next event as live falling sand.
-              </p>
-            </div>
-            <span className="eyebrow text-[var(--fg)] opacity-40 group-hover:text-brand-orange group-hover:opacity-100 transition-all shrink-0">
-              GET THE APP →
-            </span>
-          </Link>
-        </motion.div>
-
-        {/* Side project — iPDF, on its own subdomain */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 md:mt-6"
-        >
-          <a
-            href="https://ipdf.rtmhd.tech/"
-            target="_blank"
-            rel="noopener"
-            data-cursor-arrow
-            className="group flex flex-col md:flex-row md:items-center md:justify-between gap-4 border border-[var(--border)] rounded-2xl p-7 md:p-8 hover:border-brand-orange transition-colors duration-300"
-          >
-            <div>
-              <span className="eyebrow text-brand-orange block mb-2">
-                Side Project · Web
-              </span>
-              <h3
-                className="font-display font-bold text-[var(--fg)] group-hover:text-brand-orange transition-colors mb-1"
-                style={{ fontSize: "clamp(1.1rem, 2.5vw, 1.5rem)", letterSpacing: "-0.02em" }}
-              >
-                iPDF
-              </h3>
-              <p
-                className="text-[var(--fg)] opacity-60"
-                style={{ fontSize: "0.95rem", lineHeight: 1.6 }}
-              >
-                33 free PDF tools: merge, split, compress, convert, edit and sign. Most run
-                entirely in your browser.
-              </p>
-            </div>
-            <span className="eyebrow text-[var(--fg)] opacity-40 group-hover:text-brand-orange group-hover:opacity-100 transition-all shrink-0">
-              OPEN THE TOOLS ↗
-            </span>
-          </a>
-        </motion.div>
+        {/* Side projects: Sandglass has a page here, the others live on their own subdomains */}
+        <div className="mt-10 md:mt-12 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+          {sideProjects.map((project) => (
+            <SideProjectCard key={project.href} project={project} />
+          ))}
+        </div>
 
         {/* PeeringDB reference */}
         <motion.div
