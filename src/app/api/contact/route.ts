@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 import { z } from "zod";
+
+/** Hostinger mailbox that sends the messages and receives them; it forwards to the owner. */
+const MAILBOX = "admin@rtmhd.tech";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters").max(100),
@@ -87,18 +91,19 @@ export async function POST(req: NextRequest) {
 
   const { name, email, subject, message } = result.data;
 
-  const resendKey = process.env.RESEND_API_KEY;
+  const pass = process.env.SMTP_PASS;
 
-  if (!resendKey) {
-    // Without a key nothing can actually be delivered. Locally that is fine and we
-    // just log it, but in production we must not tell the sender it worked — a
-    // silently dropped message from a recruiter is worse than a visible failure.
+  if (!pass) {
+    // Without the mailbox password nothing can actually be delivered. Locally that
+    // is fine and we just log it, but in production we must not tell the sender it
+    // worked — a silently dropped message from a recruiter is worse than a visible
+    // failure.
     if (process.env.NODE_ENV !== "production") {
       console.log("[Contact form — dev, not sent]", { name, email, subject, message });
       return NextResponse.json({ success: true, delivered: false });
     }
 
-    console.error("[Contact form] RESEND_API_KEY is not set — message NOT delivered:", {
+    console.error("[Contact form] SMTP_PASS is not set — message NOT delivered:", {
       name,
       email,
       subject,
@@ -112,21 +117,31 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  try {
-    const { Resend } = await import("resend");
-    const resend = new Resend(resendKey);
+  const mailbox = process.env.SMTP_USER || MAILBOX;
 
-    const { error } = await resend.emails.send({
-      // Override with a verified sending domain; the resend.dev sandbox address
-      // has poor deliverability and can only send to your own account address.
-      from: process.env.CONTACT_FROM ?? "RTM-HD Contact <onboarding@resend.dev>",
-      to: process.env.CONTACT_TO ?? "rodgers.momanyi@outlook.com",
-      replyTo: email,
+  try {
+    const transport = nodemailer.createTransport({
+      host: process.env.SMTP_HOST || "smtp.hostinger.com",
+      port: Number(process.env.SMTP_PORT) || 465,
+      secure: true, // TLS from the first byte; the password never travels in clear
+      auth: { user: mailbox, pass },
+      // The visitor is waiting on this request, so give up well before nginx does.
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 20_000,
+    });
+
+    // Sent from our own mailbox, never as the visitor: their domain would refuse
+    // it and it would land in spam. Pressing Reply still answers the visitor.
+    await transport.sendMail({
+      from: { name: "RTM-HD Contact", address: mailbox },
+      to: process.env.CONTACT_TO || mailbox,
+      replyTo: { name, address: email },
       subject: `[RTM-HD] ${subject}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
       html: `
           <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
-            <h2 style="color:#0A4DFF">New message from RTM-HD.tech</h2>
+            <h2 style="color:#0A4DFF">New message from rtmhd.tech</h2>
             <p><strong>From:</strong> ${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;</p>
             <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
             <hr style="border:1px solid #eee;margin:20px 0"/>
@@ -134,17 +149,8 @@ export async function POST(req: NextRequest) {
           </div>
         `,
     });
-
-    // The SDK reports delivery failures in `error` rather than by throwing.
-    if (error) {
-      console.error("[Contact form] Resend rejected the message:", error);
-      return NextResponse.json(
-        { error: "Could not send your message right now. Please try again shortly." },
-        { status: 502 }
-      );
-    }
   } catch (err) {
-    console.error("[Contact form] Resend threw:", err);
+    console.error("[Contact form] The mail server did not take the message:", err);
     return NextResponse.json(
       { error: "Could not send your message right now. Please try again shortly." },
       { status: 502 }

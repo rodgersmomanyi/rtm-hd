@@ -89,7 +89,7 @@ export function Contact() {
 
             <div className="space-y-6 mb-10">
               <a
-                href="mailto:rodgers.momanyi@outlook.com"
+                href="mailto:admin@rtmhd.tech"
                 className="flex items-center gap-4 group glass rounded-2xl p-4 hover:glass-hover transition-all duration-300"
               >
                 <div className="w-10 h-10 rounded-full glass-orange flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
@@ -101,7 +101,7 @@ export function Contact() {
                     className="font-display font-bold text-[var(--fg)] group-hover:text-brand-orange transition-colors"
                     style={{ fontSize: "1rem" }}
                   >
-                    rodgers.momanyi@outlook.com
+                    admin@rtmhd.tech
                   </div>
                 </div>
               </a>

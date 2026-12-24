@@ -28,9 +28,9 @@ Copy `.env.example` → `.env.local` and fill in:
 |---|---|---|
 | `YOUTUBE_API_KEY` | Optional | YouTube Data API v3 key. Without it the static `featuredVideos` fallback is used. |
 | `YOUTUBE_CHANNEL_ID` | Optional | Your channel ID (e.g. `UCxxxxxxxx`). Required alongside `YOUTUBE_API_KEY`. |
-| `RESEND_API_KEY` | **Required in production** | [Resend](https://resend.com) key for contact form emails. In dev, messages are logged to the console instead. In production, if this is unset the form returns 503 and points the sender at LinkedIn rather than silently dropping the message. |
-| `CONTACT_FROM` | Optional | Sender address. Defaults to Resend's shared sandbox (`onboarding@resend.dev`) — poor deliverability, and it can only send to your own account address. Set this to an address on a domain verified in Resend. |
-| `CONTACT_TO` | Optional | Delivery address. Defaults to `rodgers.momanyi@outlook.com`. |
+| `SMTP_PASS` | **Required in production** | Password of the `admin@rtmhd.tech` Hostinger mailbox, which sends the contact form's messages. In dev, messages are logged to the console instead. In production, if this is unset the form returns 503 and points the sender at LinkedIn rather than silently dropping the message. |
+| `SMTP_USER`, `SMTP_HOST`, `SMTP_PORT` | Optional | Default to `admin@rtmhd.tech`, `smtp.hostinger.com` and `465` (implicit TLS only). |
+| `CONTACT_TO` | Optional | Delivery address. Defaults to the sending mailbox, which forwards to the owner. |
 
 ### Getting a YouTube API key
 1. Go to [Google Cloud Console](https://console.cloud.google.com)
@@ -98,7 +98,7 @@ VPS when changing either side.
 | 3D / WebGL | React Three Fiber v9 + drei (hero blob) |
 | Icons | lucide-react + inline SVGs |
 | Blog | MDX via next-mdx-remote v6 (RSC) + gray-matter |
-| Forms | `/api/contact` route · Zod v4 · Resend |
+| Forms | `/api/contact` route · Zod v4 · Nodemailer |
 | Fonts | Poppins 400/600/700/900 + JetBrains Mono |
 | SEO | App Router metadata, dynamic OG image, sitemap, robots |
 | Theme | next-themes (dark/light, cookie-based) |
